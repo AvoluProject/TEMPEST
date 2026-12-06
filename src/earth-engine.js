@@ -1,4 +1,4 @@
-import maplibregl from 'maplibre-gl';
+import { Map as MapLibreMap, Marker, NavigationControl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
@@ -61,7 +61,7 @@ export function mountEarthEngine(root, { units = 'metric' } = {}) {
     </section>`;
 
   const mapNode = root.querySelector('#earth-map');
-  const map = new maplibregl.Map({
+  const map = new MapLibreMap({
     container: mapNode,
     style: {
       version: 8,
@@ -82,7 +82,7 @@ export function mountEarthEngine(root, { units = 'metric' } = {}) {
     projection: 'globe',
     attributionControl: true
   });
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  map.addControl(new NavigationControl({ visualizePitch: true }), 'top-right');
 
   let marker = null;
   let destroyed = false;
@@ -142,7 +142,7 @@ export function mountEarthEngine(root, { units = 'metric' } = {}) {
     const loading = $('#earth-weather');
     loading.innerHTML = '<div class="weather-icon">…</div><div><strong>Loading conditions</strong><small>Requesting current weather data.</small></div>';
     if (marker) marker.remove();
-    marker = new maplibregl.Marker({ color: '#54c7ed' }).setLngLat([lon, lat]).addTo(map);
+    marker = new Marker({ color: '#54c7ed' }).setLngLat([lon, lat]).addTo(map);
     try {
       const params = new URLSearchParams({
         latitude: String(lat), longitude: String(lon), current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
