@@ -29,7 +29,7 @@ test('static hosting uses a relative asset base', async () => {
 
 test('Earth Engine uses a real interactive map and live public weather endpoint', async () => {
   const source = await read('../src/earth-engine.js');
-  assert.match(source, /new maplibregl\.Map/);
+  assert.match(source, /new MapLibreMap\.Map/);
   assert.match(source, /projection:\s*'globe'/);
   assert.match(source, /api\.open-meteo\.com/);
   assert.match(source, /nominatim\.openstreetmap\.org/);
