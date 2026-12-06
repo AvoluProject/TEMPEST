@@ -69,7 +69,7 @@ function render() {
   applyTheme();
   const id = currentRoute();
   const content = id==='overview' ? overviewPage() : id==='settings' ? settingsPage() : modulePage(id);
-  root.innerHTML = '<div class="app-shell">'+sidebar(id)+'<button class="scrim'+(menuOpen?' show':'')+'" data-action="close-menu" aria-label="'+t('ui.close')+'"></button><div class="main-column">'+topbar(id)+'<main class="page-content">'+content+'</main><footer class="app-footer"><span>© 2026 TEMPEST · '+t('ui.footer')+'</span><span>'+t('ui.foundation')+' · v0.2.0-earth</span></footer></div><nav class="mobile-nav">'+['overview','earth','wind','storms','settings'].map((route)=>'<button data-route="'+route+'" class="'+(route===id?'active':'')+'">'+icon(routeInfo(route).icon,18)+'<small>'+t('nav.'+route)+'</small></button>').join('')+'</nav></div>';
+  root.innerHTML = '<div class="app-shell">'+sidebar(id)+'<button class="scrim'+(menuOpen?' show':'')+'" data-action="close-menu" aria-label="'+t('ui.close')+'"></button><div class="main-column">'+topbar(id)+'<main class="page-content">'+content+'</main><footer class="app-footer"><span>© 2026 TEMPEST · '+t('ui.footer')+'</span><span>'+'EARTH ENGINE RELEASE · v0.2.0</span></footer></div><nav class="mobile-nav">'+['overview','earth','wind','storms','settings'].map((route)=>'<button data-route="'+route+'" class="'+(route===id?'active':'')+'">'+icon(routeInfo(route).icon,18)+'<small>'+t('nav.'+route)+'</small></button>').join('')+'</nav></div>';
   if (id === 'earth') destroyEarthEngine = mountEarthEngine(document.querySelector('#earth-engine'), { units });
 }
 root.addEventListener('click',(event)=>{
