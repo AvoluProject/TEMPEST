@@ -1,21 +1,22 @@
-name: Deploy TEMPEST
+name: TEMPEST Build
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: tempest-pages
+  group: tempest-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    name: Verify and build production site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,25 +25,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26
+          package-manager-cache: false
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Verify and build
+      - name: Run lint, tests and production build
         run: npm run check
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Upload production bundle
+        uses: actions/upload-artifact@v7
         with:
-          enablement: true
-      - name: Upload website artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
+          name: tempest-web-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
