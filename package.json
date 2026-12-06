@@ -1,0 +1,27 @@
+{
+  "name": "tempest-global",
+  "private": true,
+  "version": "0.1.0-alpha",
+  "type": "module",
+  "description": "Global Weather & Atmospheric Intelligence",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "node --check vite.config.js && node --check src/main.js && node --check src/i18n.js && node --check src/routes.js && node --check src/router.js && node --check src/icons.js",
+    "test": "node --test",
+    "check": "npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "cesium": "1.148.1",
+    "echarts": "6.1.0",
+    "i18next": "27.2.11",
+    "maplibre-gl": "6.21.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
