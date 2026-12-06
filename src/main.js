@@ -3,12 +3,15 @@ import { i18n, languageOptions, initI18n, changeLanguage } from './i18n.js';
 import { routes, groups } from './routes.js';
 import { currentRoute, navigate } from './router.js';
 import { icon } from './icons.js';
+import { mountEarthEngine } from './earth-engine.js';
+import './earth-engine.css';
 
 const root = document.querySelector('#app');
 const t = (key) => i18n.t(key);
 let theme = localStorage.getItem('tempest.theme') || 'dark';
 let units = localStorage.getItem('tempest.units') || 'metric';
 let menuOpen = false;
+let destroyEarthEngine = null;
 
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
@@ -49,6 +52,7 @@ function overviewPage() {
 }
 function modulePage(id) {
   const info = routeInfo(id);
+  if (id === 'earth') return '<section class="module-intro"><div class="eyebrow">TEMPEST / EARTH ENGINE</div><h1>'+t('nav.earth')+'</h1><p>Explore the planet, inspect a location and retrieve current weather conditions from live public data services.</p></section><div id="earth-engine"></div>';
   return '<section class="module-intro"><div class="eyebrow">'+t('ui.next')+'</div><div class="module-title"><span>'+icon(info.icon,28)+'</span><div><h1>'+t('nav.'+id)+'</h1><p>'+t('nav.'+id)+'</p></div></div></section>'+
   '<section class="module-stage"><div class="stage-art"><div class="stage-orbit"></div><div class="stage-core">'+icon(info.icon,32)+'</div><small>TEMPEST / ENGINE '+info.stage+'</small></div><div class="stage-content"><span class="planned">'+icon('spark',13)+t('ui.planned')+'</span><h2>'+t('nav.'+id)+'</h2><p>'+t('details.'+id)+'</p><div class="capability">'+icon('layers',16)+'<span>'+t('ui.capabilities')+'</span></div><div class="stage-status"><span>'+t('ui.pending')+'</span><b>'+info.stage+' / 06</b></div></div></section>'+
   '<section class="module-note"><span>'+icon('shield',17)+'</span><p>'+t('ui.noFeedsBody')+'</p></section>';
@@ -61,10 +65,12 @@ function settingsPage() {
   '<section class="setting-card about-card"><span>'+icon('storm',20)+'</span><div><h2>'+t('settings.aboutTitle')+'</h2><p>'+t('ui.aboutBody')+'</p></div><small>v0.1.0-alpha</small></section></div>';
 }
 function render() {
+  if (destroyEarthEngine) { destroyEarthEngine(); destroyEarthEngine = null; }
   applyTheme();
   const id = currentRoute();
   const content = id==='overview' ? overviewPage() : id==='settings' ? settingsPage() : modulePage(id);
-  root.innerHTML = '<div class="app-shell">'+sidebar(id)+'<button class="scrim'+(menuOpen?' show':'')+'" data-action="close-menu" aria-label="'+t('ui.close')+'"></button><div class="main-column">'+topbar(id)+'<main class="page-content">'+content+'</main><footer class="app-footer"><span>© 2026 TEMPEST · '+t('ui.footer')+'</span><span>'+t('ui.foundation')+' · v0.1.0-alpha</span></footer></div><nav class="mobile-nav">'+['overview','earth','wind','storms','settings'].map((route)=>'<button data-route="'+route+'" class="'+(route===id?'active':'')+'">'+icon(routeInfo(route).icon,18)+'<small>'+t('nav.'+route)+'</small></button>').join('')+'</nav></div>';
+  root.innerHTML = '<div class="app-shell">'+sidebar(id)+'<button class="scrim'+(menuOpen?' show':'')+'" data-action="close-menu" aria-label="'+t('ui.close')+'"></button><div class="main-column">'+topbar(id)+'<main class="page-content">'+content+'</main><footer class="app-footer"><span>© 2026 TEMPEST · '+t('ui.footer')+'</span><span>'+t('ui.foundation')+' · v0.2.0-earth</span></footer></div><nav class="mobile-nav">'+['overview','earth','wind','storms','settings'].map((route)=>'<button data-route="'+route+'" class="'+(route===id?'active':'')+'">'+icon(routeInfo(route).icon,18)+'<small>'+t('nav.'+route)+'</small></button>').join('')+'</nav></div>';
+  if (id === 'earth') destroyEarthEngine = mountEarthEngine(document.querySelector('#earth-engine'), { units });
 }
 root.addEventListener('click',(event)=>{
   const link = event.target.closest('[data-route]');
