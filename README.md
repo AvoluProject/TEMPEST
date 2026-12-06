@@ -3,11 +3,11 @@
 
 TEMPEST is a responsive, multilingual platform foundation for global weather observation, wind intelligence, storm tracking and atmospheric exploration.
 
-## Release 0.1.0-alpha · Foundation
+## Release 0.2.0 · Earth Engine
 
-This first build establishes the application shell, responsive design system, hash-based navigation, localization, preferences and GitHub Actions CI/Pages deployment.
+The second build adds an interactive MapLibre globe/flat-map explorer, place search, browser geolocation, clickable coordinates and current weather inspection through Open-Meteo.
 
-**Data integrity:** this release does not connect live weather providers. The interface clearly reports that feeds are not connected. It never presents sample values as current weather.
+**Data integrity:** weather values are requested live from Open-Meteo and show provider timestamps and units. The base map is provided by OpenStreetMap. Radar, satellite and storm overlays are not yet connected and are never represented with simulated data.
 
 ## Stack
 - Vite 8 · build and development server
@@ -28,7 +28,7 @@ English, Indonesian, Spanish, French, German, Portuguese, Japanese and Chinese.
 - Production build: `npm run build`
 
 ## Architecture
-- `src/main.js`: app shell and view rendering
+- `src/main.js`: app shell, view rendering and Earth Engine lifecycle\n- `src/earth-engine.js`: interactive globe, geocoding and current weather adapter\n- `src/earth-engine.css`: Earth workspace layout and responsive styling
 - `src/i18n.js`: localization and language preferences
 - `src/routes.js`: module registry and navigation groups
 - `src/router.js`: static-hosting-friendly hash router
