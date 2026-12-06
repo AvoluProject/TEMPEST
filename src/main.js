@@ -24,7 +24,7 @@ function navButton(id, active) {
 }
 function sidebar(id) {
   const groupHtml = groups.map((group) => '<section class="nav-group"><div class="nav-label">'+t('nav.'+group.label)+'</div>'+group.routes.map((item) => navButton(item,item===id)).join('')+'</section>').join('');
-  return '<aside class="sidebar'+(menuOpen?' open':'')+'"><a class="brand" href="#/overview"><span class="brand-mark">'+icon('storm',22)+'</span><span class="brand-type">TEMPEST<small>GLOBAL OBSERVATORY</small></span></a><div class="sidebar-scroll">'+groupHtml+'</div><div class="sidebar-bottom"><div class="system-card"><i></i><span><b>'+t('ui.ready')+'</b><small>'+t('ui.foundation')+'</small></span></div>'+navButton('settings',id==='settings')+'<div class="sidebar-version">TEMPEST <span>v0.1.0-alpha</span></div></div></aside>';
+  return '<aside class="sidebar'+(menuOpen?' open':'')+'"><a class="brand" href="#/overview"><span class="brand-mark">'+icon('storm',22)+'</span><span class="brand-type">TEMPEST<small>GLOBAL OBSERVATORY</small></span></a><div class="sidebar-scroll">'+groupHtml+'</div><div class="sidebar-bottom"><div class="system-card"><i></i><span><b>'+t('ui.ready')+'</b><small>'+t('ui.foundation')+'</small></span></div>'+navButton('settings',id==='settings')+'<div class="sidebar-version">TEMPEST <span>v0.2.0</span></div></div></aside>';
 }
 function topbar(id) {
   return '<header class="topbar"><div class="top-left"><button class="icon-btn mobile-menu" data-action="menu" aria-label="'+t('ui.menu')+'">'+icon('menu')+'</button><div class="breadcrumbs"><span>TEMPEST</span><i>/</i><b>'+t('nav.'+id)+'</b></div></div><div class="top-actions"><span class="feed-indicator"><i></i>'+t('ui.noFeeds')+'</span><button class="icon-btn" data-action="theme" aria-label="'+t('settings.appearanceTitle')+'">'+icon(theme==='dark'?'sun':'moon',17)+'</button><label class="lang-select">'+icon('globe',15)+'<select id="language-top" aria-label="'+t('ui.language')+'">'+languageOptions.map(([code,label])=>'<option value="'+code+'" '+(i18n.language===code?'selected':'')+'>'+code.toUpperCase()+'</option>').join('')+'</select></label></div></header>';
@@ -40,7 +40,7 @@ function overviewPage() {
     const item = routeInfo(id);
     return '<button class="module-card" data-route="'+id+'"><span class="module-icon">'+icon(item.icon,20)+'</span><span class="module-text"><b>'+t('nav.'+id)+'</b><small>'+t('ui.next')+'</small></span><span class="module-go">'+icon('arrow',15)+'</span></button>';
   }).join('');
-  return '<section class="welcome"><div><div class="eyebrow">'+t('overview.eyebrow')+'</div><h1>'+t('overview.title')+'</h1><p>'+t('overview.subtitle')+'</p></div><span class="release-tag">'+icon('spark',13)+t('ui.foundation')+'</span></section>'+
+  return '<section class="welcome"><div><div class="eyebrow">'+t('overview.eyebrow')+'</div><h1>'+t('overview.title')+'</h1><p>'+t('overview.subtitle')+'</p></div><span class="release-tag">'+icon('spark',13)+'EARTH ENGINE RELEASE</span></section>'+
   '<section class="metrics-section"><div class="section-title">'+t('overview.metrics')+'</div><div class="metric-grid">'+
   metric(t('overview.feeds'),t('ui.notConnected'),t('ui.noFeeds'),'database')+
   metric(t('overview.coverage'),t('ui.notAvailable'),t('ui.next'),'globe')+
@@ -62,7 +62,7 @@ function settingsPage() {
   '<section class="setting-card"><span>'+icon('globe',20)+'</span><div><h2>'+t('settings.languageTitle')+'</h2><p>'+t('settings.languageBody')+'</p></div><select id="language-settings">'+languageOptions.map(([code,label])=>'<option value="'+code+'" '+(i18n.language===code?'selected':'')+'>'+label+'</option>').join('')+'</select></section>'+
   '<section class="setting-card"><span>'+icon('activity',20)+'</span><div><h2>'+t('settings.unitsTitle')+'</h2><p>'+t('settings.unitsBody')+'</p></div><select id="units-select"><option value="metric" '+(units==='metric'?'selected':'')+'>'+t('ui.metric')+'</option><option value="imperial" '+(units==='imperial'?'selected':'')+'>'+t('ui.imperial')+'</option></select></section>'+
   '<section class="setting-card"><span>'+icon(theme==='dark'?'sun':'moon',20)+'</span><div><h2>'+t('settings.appearanceTitle')+'</h2><p>'+t('settings.appearanceBody')+'</p></div><button class="setting-choice" data-action="theme">'+t(theme==='dark'?'ui.dark':'ui.light')+'</button></section>'+
-  '<section class="setting-card about-card"><span>'+icon('storm',20)+'</span><div><h2>'+t('settings.aboutTitle')+'</h2><p>'+t('ui.aboutBody')+'</p></div><small>v0.1.0-alpha</small></section></div>';
+  '<section class="setting-card about-card"><span>'+icon('storm',20)+'</span><div><h2>'+t('settings.aboutTitle')+'</h2><p>'+t('ui.aboutBody')+'</p></div><small>v0.2.0</small></section></div>';
 }
 function render() {
   if (destroyEarthEngine) { destroyEarthEngine(); destroyEarthEngine = null; }
