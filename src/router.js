@@ -1,7 +1,7 @@
 import { routes } from './routes.js';
 
 export function currentRoute() {
-  const raw = window.location.hash.replace(/^#\\/?/, '').split('?')[0];
+  const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0];
   return routes.some((route) => route.id === raw) ? raw : 'overview';
 }
 
