@@ -1,14 +1,14 @@
 {
   "name": "tempest-global",
   "private": true,
-  "version": "0.1.0-alpha",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Global Weather & Atmospheric Intelligence",
+  "description": "Global Weather & Atmospheric Intelligence Observatory",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "lint": "node --check vite.config.js && node --check src/main.js && node --check src/i18n.js && node --check src/routes.js && node --check src/router.js && node --check src/icons.js",
+    "lint": "node --check vite.config.js && node --check src/main.js && node --check src/earth-engine.js && node --check src/i18n.js && node --check src/routes.js && node --check src/router.js && node --check src/icons.js",
     "test": "node --test",
     "check": "npm run lint && npm run test && npm run build"
   },
