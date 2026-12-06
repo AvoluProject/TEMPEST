@@ -49,3 +49,8 @@ All future data modules must show provider attribution, observation/issue time, 
 
 ## License
 Original TEMPEST application code: Apache-2.0. Third-party libraries and datasets retain their own licenses and terms.
+
+## GitHub Pages deployment
+
+The production build is verified automatically and uploaded as a workflow artifact. To publish the site for the first time, open the repository Settings → Pages and set the source to **GitHub Actions**. Then run the **Publish TEMPEST Pages** workflow from the Actions tab. This one-time repository setting requires an owner/admin permission that the automated build token does not have.
+
